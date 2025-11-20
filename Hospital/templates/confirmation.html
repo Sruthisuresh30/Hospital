@@ -1,0 +1,48 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Card container -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <!-- Success Icon -->
+                    <div class="mb-4">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                    </div>
+
+                    <!-- Heading -->
+                    <h2 class="card-title fw-bold">Booking Confirmed!</h2>
+                    <p class="text-muted mb-4">
+                        We have received your appointment request. Our representative will call you shortly.
+                    </p>
+
+                    <!-- Booking details (optional) -->
+                    <div class="mb-4">
+                        <p class="mb-1"><strong>Appointment ID:</strong> #12345</p>
+                        <p class="mb-1"><strong>Date & Time:</strong> 15th Oct 2025, 3:00 PM</p>
+                        <p class="mb-1"><strong>Doctor:</strong> Dr. John Doe</p>
+                    </div>
+
+                    <!-- Call-to-action buttons -->
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'home' %}" class="btn btn-primary">
+                            <i class="bi bi-house-door me-1"></i> Go to Home
+                        </a>
+                        <a href="{% url 'appointments' %}" class="btn btn-outline-success">
+                            <i class="bi bi-calendar-check me-1"></i> View My Appointments
+                        </a>
+                    </div>
+
+                    <!-- Optional note -->
+                    <p class="mt-4 text-muted small">
+                        Thank you for choosing our services. We look forward to seeing you!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

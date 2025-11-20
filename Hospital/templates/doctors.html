@@ -1,0 +1,119 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Include AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-down" data-aos-duration="800">
+      <h2 class="fw-bold text-success">Our Doctors</h2>
+      <p class="text-muted">Meet our team of experienced and caring specialists.</p>
+    </div>
+
+    <div class="row g-4">
+      {% for doc in doctors %}
+      <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+        <div class="card doctor-card border-0 h-100 text-center">
+          {% if doc.image %}
+            <img src="{{ doc.image.url }}" class="card-img-top img-cover" alt="{{ doc.name }}">
+          {% else %}
+            <img src="{% static 'images/placeholder-doctor.jpg' %}" class="card-img-top img-cover" alt="Doctor">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title fw-semibold text-success">Dr. {{ doc.name }}</h5>
+            <p class="text-muted mb-1">{{ doc.specialization }}</p>
+            <small class="text-secondary d-block mb-2">{{ doc.department.name }}</small>
+            <p class="mb-2"><i class="bi bi-mortarboard-fill text-success me-1"></i> {{ doc.qualification }}</p>
+            <p><i class="bi bi-clock-fill text-success me-1"></i> {{ doc.available_days }} | {{ doc.available_time }}</p>
+          </div>
+          <div class="card-footer bg-light border-0">
+            {% if doc.contact %}
+            <p class="mb-1"><i class="bi bi-phone-fill text-success me-2"></i> {{ doc.contact }}</p>
+            {% endif %}
+            {% if doc.email %}
+            <p class="mb-0"><i class="bi bi-envelope-fill text-success me-2"></i> {{ doc.email }}</p>
+            {% endif %}
+            <a href="{% url 'doctors' %}" class="btn btn-animated mt-2">View Profile</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center text-muted">No doctors available yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 🔹 Styling -->
+<style>
+.img-cover {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .img-cover {
+    height: 200px;
+  }
+}
+
+/* Button Hover Animation */
+.btn-animated {
+  background-color: #198754;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  transform: scale(1);
+}
+
+.btn-animated:hover {
+  transform: scale(1.08);
+  background-color: #157347;
+  box-shadow: 0 0 15px rgba(64, 224, 208, 0.6);
+  color: #fff;
+}
+
+/* 🔹 Card Teal Glow Effect */
+.doctor-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+  border-color: #40e0d0; /* teal border */
+  box-shadow: 0 0 20px rgba(64, 224, 208, 0.5), 0 0 40px rgba(64, 224, 208, 0.3);
+  animation: tealGlowPulse 2s infinite ease-in-out;
+}
+
+/* 🔹 Soft teal glow pulse animation */
+@keyframes tealGlowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(64, 224, 208, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(64, 224, 208, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(64, 224, 208, 0.3);
+  }
+}
+</style>
+
+<!-- Include AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    once: true,
+    duration: 1000,
+    easing: 'ease-in-out'
+  });
+</script>
+
+{% endblock %}

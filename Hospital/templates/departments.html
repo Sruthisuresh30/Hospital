@@ -1,0 +1,133 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Include AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-down" data-aos-duration="800">
+      <h2 class="fw-bold text-success">Our Departments</h2>
+      <p class="text-muted">Comprehensive medical departments providing specialized care for every need.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      {% for dept in departments %}
+      <div class="col-md-4 col-sm-6 d-flex"
+           data-aos="fade-up"
+           data-aos-duration="1000"
+           data-aos-delay="{{ forloop.counter0|add:1 }}00">
+        <div class="card dept-card shadow-sm border-0 flex-fill">
+          <div class="image-container">
+            {% if dept.image %}
+              <img src="{{ dept.image.url }}" class="card-img-top" alt="{{ dept.name }}">
+            {% else %}
+              <img src="{% static 'images/placeholder-dept.jpg' %}" class="card-img-top" alt="Department">
+            {% endif %}
+          </div>
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-success">{{ dept.name }}</h5>
+            <p class="card-text text-muted flex-grow-1">{{ dept.description|truncatechars:150 }}</p>
+            <a href="{% url 'doctors' %}?department={{ dept.id }}" class="btn btn-animated btn-sm mt-auto">
+              View Doctors
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center text-muted">No departments available yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 🌊 Stylish Hover & Animation Effects -->
+<style>
+/* Card design */
+.dept-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  background-color: #fff;
+  transform: translateY(0);
+}
+
+.dept-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border: 2px solid #40e0d0;
+  box-shadow: 0 0 20px rgba(64, 224, 208, 0.4), 0 0 40px rgba(64, 224, 208, 0.2);
+  animation: tealPulse 2s infinite ease-in-out;
+}
+
+/* Glowing effect */
+@keyframes tealPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(64, 224, 208, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(64, 224, 208, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(64, 224, 208, 0.3);
+  }
+}
+
+/* Image zoom effect */
+.image-container {
+  overflow: hidden;
+  height: 200px;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.dept-card:hover .image-container img {
+  transform: scale(1.08);
+}
+
+/* Animated button */
+.btn-animated {
+  background-color: #198754;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.btn-animated:hover {
+  transform: scale(1.08);
+  background-color: #157347;
+  box-shadow: 0 0 15px rgba(64, 224, 208, 0.6);
+  color: #fff;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .image-container {
+    height: 180px;
+  }
+  .dept-card {
+    margin-bottom: 20px;
+  }
+}
+</style>
+
+<!-- Include AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    once: true,
+    duration: 1000,
+    easing: 'ease-in-out',
+    offset: 120
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,160 @@
+    
+{% extends "home.html" %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <h1>News</h>
+    {% block content %}
+     <div class="container-fluid p-0">
+        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="5" aria-label="Slide 6"></button>
+            </div>
+            <div class="carousel-inner" style="max-height: 500px;"> <div class="carousel-item active">
+                    <img src="{% static 'images/crl1.jpg' %}" class="d-block w-100 object-fit-cover" alt="Hospital Interior 1">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 p-2 rounded">
+                        <h5>World Class Care</h5>
+                        <p>Our dedicated team provides exceptional medical services.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/crl2.jpg' %}" class="d-block w-100 object-fit-cover" alt="Doctor Consultation">
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/crl3.jpg' %}" class="d-block w-100 object-fit-cover" alt="Hospital Building">
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/crl4.jpg' %}" class="d-block w-100 object-fit-cover" alt="Medical Equipment">
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/crl5.jpeg' %}" class="d-block w-100 object-fit-cover" alt="Nurses">
+                </div>
+                <div class="carousel-item">
+                    <img src="{% static 'images/crl6.jpg' %}" class="d-block w-100 object-fit-cover" alt="Emergency Room">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    
+   <section class="py-4 bg-light shadow-sm" data-aos="fade-up">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-3 mb-md-0" data-aos="fade-right">
+                <i class="bi bi-clock-fill text-primary fs-3"></i>
+                <h5 class="mt-2">24/7 Emergency Services</h5>
+                <p class="text-muted">Available around the clock for urgent care.</p>
+            </div>
+            <div class="col-md-4 mb-3 mb-md-0" data-aos="fade-up">
+                <i class="bi bi-person-fill-gear text-success fs-3"></i>
+                <h5 class="mt-2">Experienced Specialists</h5>
+                <p class="text-muted">Over 50 doctors across various medical fields.</p>
+            </div>
+            <div class="col-md-4" data-aos="fade-left">
+                <br>
+                <a href="{% url 'contact' %}" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-telephone-fill me-2"></i> Contact Us Today
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<br><br>
+
+<div class="container" data-aos="fade-up">
+    <div class="row">
+        <div class="col-md-4" data-aos="fade-right">
+            <h1>6000000 + Lives Touched Since 1986</h1>
+            <h2>Welcome To PRS Hospital</h2>
+            <p>Our mission is to provide quality health care ...</p>
+            <a href="{% url 'service' %}" class="btn btn-primary">Read More</a>
+        </div>
+        <div class="col-md-4" data-aos="fade-left">
+            <img src="/static/images/ser1.jpg" class="d-block w-100 h-100" alt="...">
+        </div>
+    </div>
+</div>
+
+<br>
+
+<h2 class="text-center" data-aos="fade-up">ENT (Ear, Nose, Throat)</h2>
+<p class="text-center" data-aos="fade-up" data-aos-delay="100">The ENT Division at PRS Hospital is a comprehensive facility...</p>
+
+<h2 class="text-center" data-aos="fade-up" data-aos-delay="200">Our Doctors</h2>
+
+<div class="container p-4">
+    <div class="row g-4 justify-content-center">
+        <div class="col" data-aos="zoom-in" data-aos-delay="100">
+            <div class="card text-center border-2 border-warning" style="width:300px; height: 550px;">
+                <img src="/static/images/d7.jpg" class="d-block w-100 h-100" alt="...">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">Consultant ENT Surgeon</h6>
+                    <h5>Dr.Lathika Nair</h5>
+                    <h6 class="card-text">MBBS, MS (ENT) <br>Monday to Saturday -10AM to 1PM ,(Sunday 11AM to 1PM)</h6>   
+                    <a href="{% url 'doctors' %}" class="btn btn-primary">View Profile</a>
+                </div>
+            </div>
+        </div>
+        <div class="col" data-aos="zoom-in" data-aos-delay="200">
+            <div class="card text-center border-2 border-warning" style="width:300px; height: 550px;">
+                <img src="/static/images/card2.jpg" class="d-block w-100 h-100" alt="...">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">Jr.Consultant ENT Surgeon</h6>
+                    <h5>Dr.Rahul</h5>
+                    <h6 class="card-text">MBBS, MS (ENT) <br>Monday to Saturday -10AM to 1PM ,(Sunday 11AM to 1PM)</h6>   
+                    <a href="{% url 'doctors' %}" class="btn btn-primary">View Profile</a>
+                </div>
+            </div>
+        </div>
+        <div class="col" data-aos="zoom-in" data-aos-delay="300">
+            <div class="card text-center border-2 border-warning" style="width:300px; height: 550px;">
+                <img src="/static/images/d9.jpeg" class="d-block w-100 h-100" alt="...">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">Sr.Consultant ENT Surgeon</h6>
+                    <h5>Dr.Akhil</h5>
+                    <h6 class="card-text">MBBS, MS (ENT) <br>Monday to Saturday -10AM to 1PM ,(Sunday 11AM to 1PM)</h6>   
+                    <a href="{% url 'doctors' %}" class="btn btn-primary">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000, // animation duration
+    once: true,     // whether animation should happen only once
+  });
+</script>
+    {% endblock %}
+</body>
+</html>
+
+
+
+ 
+
+
+

@@ -1,0 +1,168 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ✅ Include AOS CSS & JS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<div class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6 col-md-12 mb-4 mb-lg-0" data-aos="fade-right" data-aos-duration="1000">
+            <p class="text-primary fw-bold mb-1">Since 1986</p>
+            <h1 class="display-4 fw-bolder text-dark">6,000,000+ Lives Touched</h1>
+            <h2 class="text-secondary mb-4">Welcome To PRS Hospital</h2>
+            <p class="lead">Our mission is to provide <strong>quality health care to varied sections of the society at a competitive cost.</strong></p>
+            <p class="text-muted">
+                Over the past 37 years, our growth has been centered on you and excellence in healthcare.
+                Today, with a top-notch professional team, latest equipment, and modern facilities for 300 beds,
+                PRS Hospital continues to offer multi super specialities right in the heart of Trivandrum city.
+                For us, <strong>your health comes first. You are our core specialization.</strong>
+            </p>
+            <a href="/service" class="btn btn-primary btn-lg mt-3 shadow-sm">Read More About Us &rarr;</a>
+        </div>
+
+        <div class="col-lg-6 col-md-12" data-aos="fade-left" data-aos-duration="1000">
+            <img src="/static/images/ser1.jpg" class="img-fluid rounded shadow-lg" alt="Hospital interior or welcome image">
+        </div>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="container py-4" id="specialities">
+    <div class="ser text-center" data-aos="zoom-in" data-aos-duration="1000">
+        <h2 class="display-5 fw-bold text-dark">Our Specialities & Facilities</h2>
+        <p class="lead text-muted mx-auto" style="max-width: 800px;">
+            It is the vision of PRS Hospital to become a centre of excellence for women, children and family health,
+            education, and research and to exceed patient expectations by providing highest quality and
+            efficient patient care in a multidisciplinary setting.
+        </p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+        <!-- Example of AOS for each card -->
+        <div class="col d-flex" data-aos="fade-up" data-aos-delay="100">
+            <div class="card text-center border-2 border-warning h-100 shadow-sm">
+                <img src="/static/images/set2.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Cardiac Care">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Cardiac Care</h5>
+                    <p class="card-text flex-grow-1">From a humble beginning in 1990, the cardiology unit of PRS Hospital has grown into a huge flagship department...</p>
+                    <a href="{% url 'service' %}" class="btn btn-primary mt-3">Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col d-flex" data-aos="fade-up" data-aos-delay="200">
+            <div class="card text-center border-2 border-warning h-100 shadow-sm">
+                <img src="/static/images/ser3.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="PRS Karkinos - Oncology">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">PRS Karkinos - Oncology</h5>
+                    <p class="card-text flex-grow-1">The department was started about 10 years back and caters to several cases every month, especially breast and colorectal...</p>
+                    <a href="{% url 'service' %}" class="btn btn-primary mt-3">Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col d-flex" data-aos="fade-up" data-aos-delay="300">
+            <div class="card text-center border-2 border-warning h-100 shadow-sm">
+                <img src="/static/images/ser4.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Laryngology">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Laryngology</h5>
+                    <p class="card-text flex-grow-1">Laryngology Department in PRS Hospital has a Full-fledged team with all subspecialties deals with Chronic Cough...</p>
+                    <a href="{% url 'service' %}" class="btn btn-primary mt-3">Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col d-flex" data-aos="fade-up" data-aos-delay="400">
+            <div class="card text-center border-2 border-warning h-100 shadow-sm">
+                <img src="/static/images/ser5.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Renal Transplant Unit">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Renal Transplant Unit</h5>
+                    <p class="card-text flex-grow-1">360 degree care for kidney patients from early detection to organ transplant. State of the art dialysis and Transplant...</p>
+                    <a href="{% url 'service' %}" class="btn btn-primary mt-3">Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Repeat same pattern with different delays -->
+        <div class="col d-flex" data-aos="fade-up" data-aos-delay="500">
+            <div class="card text-center border-2 border-warning h-100 shadow-sm">
+                <img src="/static/images/ser6.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Critical Care">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Critical Care</h5>
+                    <p class="card-text flex-grow-1">The Department of Critical Care Medicine at PRS Hospital is a tertiary care ICU, comprising 30 Beds, Multidisciplinary ICU + High...</p>
+                    <a href="{% url 'service' %}" class="btn btn-primary mt-3">Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col d-flex" data-aos="fade-up" data-aos-delay="600">
+            <div class="card text-center border-2 border-warning h-100 shadow-sm">
+                <img src="/static/images/ser7.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Home Care">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Home Care</h5>
+                    <p class="card-text flex-grow-1">Nursing services, home sample collection, medical equipment rental, doctor visit...</p>
+                    <a href="{% url 'service' %}" class="btn btn-primary mt-3">Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col d-flex" data-aos="fade-up" data-aos-delay="700">
+            <div class="card text-center border-2 border-warning h-100 shadow-sm">
+                <img src="/static/images/ser9.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Emergency Services">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">Emergency Services</h5>
+                    <p class="card-text flex-grow-1">At PRS Emergency Services, all trauma and emergency cases are attended to promptly with specialized treatment...</p>
+                    <a href="{% url 'service' %}" class="btn btn-primary mt-3">Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col d-flex" data-aos="fade-up" data-aos-delay="800">
+            <div class="card text-center border-2 border-warning h-100 shadow-sm">
+                <img src="/static/images/serv1.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="General Surgery">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">General Surgery</h5>
+                    <p class="card-text flex-grow-1">Our expert surgical team provides a wide range of procedures using the latest minimally invasive techniques for faster recovery.</p>
+                    <a href="{% url 'service' %}" class="btn btn-primary mt-3">Read more</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="bg-light py-5" data-aos="fade-up" data-aos-duration="1200">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="display-6 fw-bold text-dark mb-3">Need to See a Specialist?</h2>
+                <p class="lead text-muted mb-4">
+                    Booking an appointment is easy. Contact us today or use our online portal to schedule your visit.
+                    Your health journey starts here.
+                </p>
+                <a href="/booking" class="btn btn-success btn-lg mx-2 shadow-lg">Book an Appointment Now</a>
+                <a href="/contact" class="btn btn-outline-dark btn-lg mx-2">View Contact Information</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Initialize AOS -->
+<script>
+  AOS.init({
+    once: true,           // Animation happens only once
+    duration: 1000,       // Animation duration
+    easing: 'ease-in-out' // Smooth easing
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5">
+    <h1 class="display-4 fw-bold text-center mb-5 text-primary">Get In Touch with PRS Hospital</h1>
+
+    <div class="row g-5">
+        
+        <div class="col-lg-6">
+            <div class="card shadow-lg p-4 h-100">
+                <h3 class="card-title fw-bold mb-4">Send Us a Message 👋</h3>
+                <form action="/submit-contact-form" method="POST">
+                    
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label fw-bold">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" name="fullName" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="emailAddress" class="form-label fw-bold">Email Address</label>
+                        <input type="email" class="form-control" id="emailAddress" name="emailAddress" placeholder="name@example.com" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="phoneNumber" class="form-label fw-bold">Phone Number (For Appointment)</label>
+                        <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" placeholder="+91 XXXX XXXXX" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="inquiryType" class="form-label fw-bold">Inquiry Type</label>
+                        <select class="form-select" id="inquiryType" name="inquiryType" required>
+                            <option selected disabled value="">Select an option</option>
+                            <option value="appointment">General Appointment</option>
+                            <option value="billing">Billing/Insurance</option>
+                            <option value="career">Career/HR</option>
+                            <option value="feedback">Feedback/Complaint</option>
+                            <option value="other">Other Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="messageContent" class="form-label fw-bold">Message</label>
+                        <textarea class="form-control" id="messageContent" name="messageContent" rows="4" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100 shadow">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-lg p-4 h-100 bg-light">
+                <h3 class="card-title fw-bold mb-4">Contact Details & Location 📍</h3>
+                
+                <div class="mb-4">
+                    <h5 class="text-primary">📞 Appointments & Emergency</h5>
+                    <p class="mb-1 fw-bold">General Appointments:</p>
+                    <p><a href="tel:+914712525452" class="text-decoration-none text-dark">+91 471 2525452</a> (General Line 1)</p>
+                    <p><a href="tel:+914712525453" class="text-decoration-none text-dark">+91 471 2525453</a> (General Line 2)</p>
+                    <p class="mb-0 fw-bold">Emergency/Casualty:</p>
+                    <p><a href="tel:+914712525455" class="text-decoration-none text-danger fw-bold">+91 471 2525455</a> (24/7)</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="text-primary">📧 General Contact</h5>
+                    <p class="fw-bold">Email:</p>
+                    <p class="mb-0"><a href="mailto:admin@prshos.com" class="text-decoration-none text-dark">admin@prshos.com</a></p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="text-primary">🏢 Our Location</h5>
+                    <p class="mb-0">PRS Hospital,</p>
+                    <p class="mb-0">Killipalam, Karamana P.O.,</p>
+                    <p class="mb-0 fw-bold">Thiruvananthapuram, Kerala, India</p>
+                </div>
+                
+                <h5 class="text-primary mt-3 mb-3">Find Us Here</h5>
+                <div class="map-responsive ratio ratio-16x9 shadow rounded">
+                    <iframe src="https://maps.google.com/maps?q=PRS%20Hospital%20Trivandrum&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" height="400" style="border:0;" 
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
